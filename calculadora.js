@@ -12,7 +12,7 @@ function multiplicar(a, b){
 
 function dividir(a, b){
 
-    if(b == 0){
+    if(b === 0){
         throw new Error('Reveja os valores digitados');
     }    
 
@@ -26,6 +26,10 @@ function potencia(a, b){
 const operacao = process.argv[2];
 const a = Number(process.argv[3]);
 const b = Number(process.argv[4]);
+
+if (Number.isNaN(a) || Number.isNaN(b)){
+    throw new Error ("Digite um número válido!");
+}
 
 if(operacao === 'somar'){
     console.log(somar(a, b));
