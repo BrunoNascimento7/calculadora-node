@@ -1,24 +1,27 @@
-function somar(a, b) {
-    return a + b;
+const { somar, subtrair, multiplicar, dividir, potencia } = require('./operacoes');
+const operacao = process.argv[2];
+const a = Number(process.argv[3]);
+const b = Number(process.argv[4]);
+
+if (Number.isNaN(a) || Number.isNaN(b)){
+    throw new Error ("Digite um número válido!");
 }
-console.log(somar(2, 3));
 
-function subtrair(a, b){
-    return a - b;
+if(operacao === 'somar'){
+    console.log(somar(a, b));
 }
-console.log(subtrair(4, 2));
-
-function multiplicar(a, b){
-    return a * b;
+else if(operacao === 'subtrair'){
+    console.log(subtrair(a, b));
 }
-console.log(multiplicar(5, 2));
-
-function dividir(a, b){
-
-    if(b == 0){
-        throw new Error('Reveja os valores digitados');
-    }    
-
-    return a / b;
+else if(operacao === 'multiplicar'){
+    console.log(multiplicar(a, b));
 }
-console.log(dividir(60, 0));
+else if(operacao === 'dividir'){
+    console.log(dividir(a, b));
+}
+else if(operacao === 'potencia'){
+    console.log(potencia(a, b));
+}
+else{
+    console.log("Função não disponível!");
+}
